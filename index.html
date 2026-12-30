@@ -213,7 +213,6 @@ body.needlogin #login{display:grid}
     <a href="#cashier" data-v="cashier" data-t="n_cashier">الكاشير</a>
     <a href="#queue" data-v="queue"><span data-t="n_queue">الطلبات</span> <span class="badge" id="qcount">0</span></a>
     <a href="#close" data-v="close" data-t="n_close">إغلاق اليوم</a>
-    <a href="#tv" data-v="tv" data-t="n_tv">شاشة TV</a>
     <a href="#reports" data-v="reports" class="adm-only" data-t="n_rep">التقارير والأرباح</a>
     <a href="#customers" data-v="customers" class="adm-only" data-t="n_cu">العملاء</a>
     <a href="#menu" data-v="menu" class="adm-only" data-t="n_menu">المنيو والتكلفة</a>
@@ -252,8 +251,6 @@ body.needlogin #login{display:grid}
       <input id="cust" autocomplete="off" placeholder="اختياري" data-tp="opt">
       <label for="note" data-t="l_note">ملاحظة</label>
       <input id="note" autocomplete="off" placeholder="مثلاً: حار جداً، كوب كبير" data-tp="notep">
-      <label data-t="l_disc">خصم</label>
-      <div class="seg" id="discseg"><input type="radio" name="disc" id="d0" value="0" checked><label for="d0" data-t="none">بدون</label><input type="radio" name="disc" id="d10" value="10"><label for="d10">10%</label><input type="radio" name="disc" id="d15" value="15"><label for="d15">15%</label><input type="radio" name="disc" id="d20" value="20"><label for="d20">20%</label></div>
       <label data-t="l_pay">الدفع</label>
       <div class="seg"><input type="radio" name="pay" id="pay-cash" value="cash" checked><label for="pay-cash" data-t="cash">كاش</label><input type="radio" name="pay" id="pay-card" value="card"><label for="pay-card" data-t="card">بطاقة</label></div>
       <label data-t="l_src">المصدر</label>
@@ -279,10 +276,6 @@ body.needlogin #login{display:grid}
   <details style="margin-top:20px"><summary><span data-t="done">طلبات اليوم المسلّمة والملغية</span>&nbsp;(<span id="c-done">0</span>)</summary><div id="q-done" style="margin-top:10px"></div></details>
 </section>
 
-<section class="view" id="v-tv">
-  <div class="tvh"><b id="tvname">MORROW</b><button id="tvexit" type="button" data-t="back">رجوع</button></div>
-  <div class="tvg"><div><h3>نحضّر طلبك · Preparing</h3><div class="tvn" id="tv-prep"></div></div><div class="ready"><h3>جاهز للاستلام · Ready</h3><div class="tvn" id="tv-ready"></div></div></div>
-</section>
 
 <section class="view" id="v-close">
   <div class="close">
@@ -315,7 +308,7 @@ body.needlogin #login{display:grid}
     <div class="kpi"><span>عدد الطلبات</span><b id="k-count">0</b></div>
     <div class="kpi"><span>متوسط الطلب</span><b id="k-avg">0</b></div>
     <div class="kpi"><span>متوسط التحضير</span><b id="k-prep">–</b><span class="mute">دقيقة</span></div>
-    <div class="kpi"><span>الخصومات</span><b id="k-disc">0</b><span class="mute" id="k-rew"></span></div>
+    <div class="kpi" hidden><span>الخصومات</span><b id="k-disc">0</b><span class="mute" id="k-rew"></span></div>
     <div class="kpi" id="k-vatbox"><span>ضريبة 5% ضمن المبيعات</span><b id="k-vat">0</b></div>
   </div>
   <p class="mute" id="r-costnote"></p>
@@ -528,13 +521,12 @@ showLock('login')}
 setInterval(()=>{if(S.role==='admin'&&Date.now()-S.lastAct>5*60000){dropAdmin();toast(t('autoLock'))}},20000);
 
 /* ---------- routing ---------- */
-const STAFF_V=['cashier','queue','close','tv'],ADMIN_V=['reports','customers','menu','settings'];
+const STAFF_V=['cashier','queue','close'],ADMIN_V=['reports','customers','menu','settings'];
 function route(){let v=(location.hash||'#cashier').slice(1);if(v==='cart')v='cashier';
 if(!STAFF_V.includes(v)&&!ADMIN_V.includes(v))v='cashier';
 if(ADMIN_V.includes(v)&&S.role!=='admin')v='cashier';
 document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
 document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));
-document.body.classList.toggle('tv',v==='tv');
 $('#mbar').classList.toggle('hide',v!=='cashier');
 if(v==='reports')loadReport();if(v==='close')renderClose();if(v==='customers')renderCustomers();if(v==='settings'){fillSettings(true);renderStaff();renderModsEd()}}
 addEventListener('hashchange',route);
@@ -580,7 +572,7 @@ if(g.one){for(const o of g.opts)MD.sel.delete(o.id);MD.sel.add(id)}else MD.sel.h
 /* totals */
 function calc(){const ls=[...S.cart.values()];let sub=0,n=0,drinks=0;for(const l of ls){sub+=l.price*l.qty;n+=l.qty;if(l.drink)drinks+=l.qty}
 let reward=0;
-const pct=+document.querySelector('input[name=disc]:checked').value||0;const disc=r2((sub-reward)*pct/100);
+const pct=0;const disc=r2((sub-reward)*pct/100);
 return {sub:r2(sub),n,drinks,reward:r2(reward),pct,disc,total:r2(sub-reward-disc)}}
 function renderCart(){const ls=[...S.cart.values()];
 $('#lines').innerHTML=ls.length?ls.map(l=>`<div class="line"><span>${esc(l.name)}${l.modNames.length?`<small>${esc((LANG==='en'?l.modEn:l.modNames).join(', '))}</small>`:''}<small>${fmt(l.price)} ${t('cur')}</small></span><span class="qty"><button type="button" data-dec="${esc(l.key)}" aria-label="أنقص">−</button><b>${l.qty}</b><button type="button" data-inc="${esc(l.key)}" aria-label="زد">+</button></span><b>${fmt(l.price*l.qty)}</b></div>`).join(''):`<p class="mute">${t('tapAdd')}</p>`;
@@ -608,7 +600,7 @@ if(!ok){$('#place').disabled=false;return}
 toast(t('sent')+' '+o.no);
 if(phone.length>=11){const ref=S.db.doc('customers/'+phone);try{const s=await ref.get();const p=s.exists?s.data():{};await ref.set({phone,name:o.name||p.name||'',visits:(p.visits||0)+1,spent:r2((p.spent||0)+c.total),first:p.first||now,last:now})}catch(e){}}
 clearCart()}
-function clearCart(){S.cart.clear();S.loyal=null;S.useReward=false;['#cust','#phone','#note'].forEach(s=>$(s).value='');$('#d0').checked=true;$('#pay-cash').checked=true;$('#src-c').checked=true;renderCart()}
+function clearCart(){S.cart.clear();S.loyal=null;S.useReward=false;['#cust','#phone','#note'].forEach(s=>$(s).value='');$('#pay-cash').checked=true;$('#src-c').checked=true;renderCart()}
 /* WhatsApp import: "#MO:id~mod.mod*qty,..." or plain lines */
 function importOrder(){const txt=$('#imptext').value;if(!txt.trim())return;let found=0;
 const code=txt.match(/#MO:([\w\-*,~.]+)/);
@@ -641,7 +633,6 @@ for(const k in g){g[k].sort((a,b)=>a.ts-b.ts);$('#q-'+k).innerHTML=g[k].length?g
 const done=S.orders.filter(o=>o.status==='done'||o.status==='cancel').sort((a,b)=>b.ts-a.ts);
 $('#q-done').innerHTML=done.map(card).join('')||`<p class="mute">${t('nothing')}</p>`;$('#c-done').textContent=done.length;
 $('#qcount').textContent=g.prep.length;
-$('#tv-prep').innerHTML=g.prep.map(o=>`<span>${o.no}</span>`).join('');$('#tv-ready').innerHTML=g.ready.map(o=>`<span>${o.no}</span>`).join('');
 tick();if(document.querySelector('#v-close.on'))renderClose()}
 async function setStatus(id,st){const o=S.orders.find(x=>x._id===id);if(!o)return;const p={status:st};const now=Date.now();
 if(st==='ready'&&!o.readyAt)p.readyAt=now;if(st==='done')p.doneAt=now;await w(()=>S.db.collection('orders').doc(id).update(p))}
@@ -688,7 +679,7 @@ $('#cu-body').innerHTML=list.length?list.slice(0,300).map(c=>{const msg=tmpl.rep
 return `<tr><td><b>${esc(c.name||'—')}</b><br><span class="mute" dir="ltr">${esc(showPhone(c.phone))}</span></td><td>${c.visits||0}</td><td>${fmt(c.spent)} د.إ</td><td>${ago===0?'اليوم':ago+' يوم'}</td><td><a class="btn ghost sm" target="_blank" rel="noopener" href="https://wa.me/${esc(c.phone)}?text=${encodeURIComponent(msg)}">واتساب</a></td></tr>`}).join(''):'<tr><td colspan="6"><div class="empty">ما في عملاء للحين. كل طلب فيه رقم جوال يضيف العميل هنا تلقائياً.</div></td></tr>'}
 
 /* ---------- settings ---------- */
-function fillSettings(force){const s=S.settings;$('#cname').textContent=s.name||'MORROW';$('#tvname').textContent=s.name||'MORROW';
+function fillSettings(force){const s=S.settings;$('#cname').textContent=s.name||'MORROW';
 if(!force&&document.activeElement?.closest('#sform'))return;$('#s-name').value=s.name||'';$('#s-phone').value=s.phone?showPhone(s.phone):'';$('#s-review').value=s.review||'';$('#s-msg').value=s.msg||DEF.msg;$('#s-msgen').value=s.msgEn??DEF.msgEn;$('#s-vat').checked=s.vat!==false}
 async function saveSettings(e){e.preventDefault();const rv=$('#s-review').value.trim();if(rv&&!/^https:\/\//.test(rv)){toast('رابط التقييم لازم يبدأ بـ https://');return}
 const s={name:$('#s-name').value.trim().slice(0,40)||'MORROW',phone:normPhone($('#s-phone').value),review:rv.slice(0,300),msg:$('#s-msg').value.trim().slice(0,500)||DEF.msg,msgEn:$('#s-msgen').value.trim().slice(0,500),vat:$('#s-vat').checked};
@@ -808,7 +799,6 @@ else if(d.odel){saveDraftInputs();const [g,o]=d.odel.split('.').map(Number);MODS
 });
 function saveDraftInputs(){for(const e of document.querySelectorAll('#modsed [data-on]')){const [g,o]=e.dataset.on.split('.').map(Number);MODS_DRAFT[g].opts[o].n=e.value}for(const e of document.querySelectorAll('#modsed [data-op]')){const [g,o]=e.dataset.op.split('.').map(Number);MODS_DRAFT[g].opts[o].p=+e.value||0}}
 document.addEventListener('change',e=>{const s=e.target.dataset?.stk;if(!s)return;const v=e.target.value.trim();w(()=>S.db.collection('menu').doc(s).update({stock:v===''?null:{day:S.day,qty:Math.max(0,parseInt(v)||0)}}))});
-document.querySelectorAll('input[name=disc]').forEach(r=>r.onchange=renderCart);
 $('#phone').oninput=lookup;$('#place').onclick=placeOrder;$('#clear').onclick=clearCart;$('#impbtn').onclick=importOrder;
 $('#md-add').onclick=()=>{addLine(MD.item.id,[...MD.sel].filter(id=>{const g=S.mods.groups.find(g=>g.opts.some(o=>o.id===id));const o=modOpt(id);return !(g&&g.one&&g.def===id&&!(+o.p))}));$('#moddlg').close()};$('#md-cancel').onclick=()=>$('#moddlg').close();
 $('#mform').onsubmit=saveItem;$('#mcancel').onclick=resetForm;$('#msearch').oninput=renderMenuAdmin;$('#m-price').oninput=marginNote;$('#m-cost').oninput=marginNote;
@@ -817,7 +807,7 @@ $('#r-go').onclick=()=>setRange('custom');$('#csv').onclick=exportCsv;$('#rrefre
 $('#cu-search').oninput=renderCustomers;$('#cu-msg').oninput=renderCustomers;
 $('#cl-open').oninput=renderClose;$('#cl-count').oninput=renderClose;$('#cl-save').onclick=saveClose;
 $('#toadmin').onclick=()=>showLock('admin');$('#lng').onclick=()=>{LANG=LANG==='ar'?'en':'ar';try{localStorage.setItem('morrow.lang',LANG)}catch(e){}applyLang()};$('#logout').onclick=logout;$('#lcancel').onclick=()=>{if(S.role){document.body.classList.remove('locked')}};
-$('#snd').onclick=()=>{unlockAudio();beep()};$('#tvexit').onclick=()=>{location.hash='#queue'};
+$('#snd').onclick=()=>{unlockAudio();beep()};
 
 /* ---------- data ---------- */
 function err(e){if(e&&e.code==='revoked')banner('انقطع الاتصال بالنظام. افتح الصفحة من جديد.');else if(e&&e.code!=='unavailable')banner('ما قدرت أوصل للبيانات للحين.')}
