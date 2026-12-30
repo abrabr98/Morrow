@@ -123,7 +123,7 @@ dialog::backdrop{background:#0009}
 .opts button.on{background:var(--bb);color:#fff;border-color:var(--bb)}
 .opts small{font-weight:500;opacity:.8}
 /* queue */
-.board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 @media(max-width:900px){.board{grid-template-columns:minmax(0,1fr)}}
 .col h3{display:flex;justify-content:space-between;align-items:center;margin:0 0 10px;padding:8px 12px;border-radius:10px;background:var(--soft)}
 .col[data-s=new] h3{border-inline-start:5px solid var(--new)}.col[data-s=prep] h3{border-inline-start:5px solid var(--prep)}.col[data-s=ready] h3{border-inline-start:5px solid var(--ok)}
@@ -270,6 +270,7 @@ body.needlogin #login{display:grid}
 <section class="view" id="v-queue">
   <div class="row" style="justify-content:space-between;margin-bottom:10px"><span class="mute" id="soundst" data-t="snd0">الصوت: اضغط أي مكان لتفعيل تنبيه الطلبات</span><button class="btn ghost sm" id="snd" type="button" data-t="sndt">تجربة الصوت</button></div>
   <div class="board">
+    <div class="col" data-s="new"><h3><span data-t="c_new">جديد</span> <span class="tag" id="c-new">0</span></h3><div id="q-new"></div></div>
     <div class="col" data-s="prep"><h3><span data-t="c_prep">قيد التحضير</span> <span class="tag" id="c-prep">0</span></h3><div id="q-prep"></div></div>
     <div class="col" data-s="ready"><h3><span data-t="c_ready">جاهز للاستلام</span> <span class="tag" id="c-ready">0</span></h3><div id="q-ready"></div></div>
   </div>
@@ -594,7 +595,7 @@ const o={no:nextNo(),day:S.day,ts:now,hour:new Date(now).getHours(),wd:new Date(
 items:[...S.cart.values()].map(l=>({id:l.id,name:l.name,cat:l.cat,drink:l.drink,price:l.price,base:l.base,mods:l.mods,modNames:l.modNames,modEn:l.modEn,qty:l.qty})),
 sub:c.sub,disc:c.disc,pct:c.pct,reward:c.reward,total:c.total,drinks:c.drinks,
 name:$('#cust').value.trim().slice(0,60),phone,note:$('#note').value.trim().slice(0,200),
-pay:document.querySelector('input[name=pay]:checked').value,src:document.querySelector('input[name=src]:checked').value,status:'prep',by:S.who,byId:S.whoId||'admin'};
+pay:document.querySelector('input[name=pay]:checked').value,src:document.querySelector('input[name=src]:checked').value,status:'new',by:S.who,byId:S.whoId||'admin'};
 const ok=await w(()=>S.db.collection('orders').doc(id).set(o));
 if(!ok){$('#place').disabled=false;return}
 toast(t('sent')+' '+o.no);
@@ -622,17 +623,18 @@ function card(o){const id=esc(o._id);
 const items=o.items.map(i=>{const mn=LANG==='en'&&i.modEn?.length?i.modEn:i.modNames;return `<li><b>${i.qty}×</b> ${esc(i.name)}${mn?.length?`<small>${esc(mn.join(' · '))}</small>`:''}</li>`}).join('');
 const who=[o.name?esc(o.name):'',o.phone?`<span dir="ltr">${esc(showPhone(o.phone))}</span>`:''].filter(Boolean).join(' · ');
 let a='';
-if(o.status==='new'||o.status==='prep')a=o.phone?`<a class="btn ok" href="${esc(waLink(o))}" target="_blank" rel="noopener" data-st="ready" data-wa="1" data-id="${id}">${t('readyWa')}</a><button type="button" class="btn ghost" data-st="ready" data-id="${id}">${t('readyNo')}</button><button type="button" class="btn ghost danger" data-st="cancel" data-id="${id}">${t('cancel')}</button>`:`<button type="button" class="btn ok" data-st="ready" data-id="${id}">${t('ready')}</button><button type="button" class="btn ghost danger" data-st="cancel" data-id="${id}">${t('cancel')}</button>`;
+if(o.status==='new')a=`<button type="button" class="btn prep" data-st="prep" data-id="${id}">${t('startP')}</button><button type="button" class="btn ghost danger" data-st="cancel" data-id="${id}">${t('cancel')}</button>`;
+else if(o.status==='prep')a=o.phone?`<a class="btn ok" href="${esc(waLink(o))}" target="_blank" rel="noopener" data-st="ready" data-wa="1" data-id="${id}">${t('readyWa')}</a><button type="button" class="btn ghost" data-st="ready" data-id="${id}">${t('readyNo')}</button><button type="button" class="btn ghost danger" data-st="cancel" data-id="${id}">${t('cancel')}</button>`:`<button type="button" class="btn ok" data-st="ready" data-id="${id}">${t('ready')}</button><button type="button" class="btn ghost danger" data-st="cancel" data-id="${id}">${t('cancel')}</button>`;
 else if(o.status==='ready')a=`<button type="button" class="btn p" data-st="done" data-id="${id}">${t('deliver')}</button>${o.phone?`<a class="btn ghost" href="${esc(waLink(o))}" target="_blank" rel="noopener" data-wa="1" data-id="${id}">${o.notified?t('resend'):t('sendN')}</a>`:''}`;
-else a=`<button type="button" class="btn ghost" data-st="${o.status==='cancel'?'prep':'ready'}" data-id="${id}">${t('restore')}</button>`;
+else a=`<button type="button" class="btn ghost" data-st="${o.status==='cancel'?'new':'ready'}" data-id="${id}">${t('restore')}</button>`;
 return `<div class="ord"><div class="hd"><span class="no">#${o.no}</span><span class="tag">${o.src==='whatsapp'?t('wa'):t('cashierTag')}</span><span class="mute">${hhmm(o.ts)} · <span data-age="${o.ts}"></span></span></div>
 ${who?`<div class="mute" style="margin-top:4px">${who}</div>`:''}<ul>${items}</ul>${o.note?`<div class="note">${esc(o.note)}</div>`:''}
 <div class="row" style="justify-content:space-between"><b>${fmt(o.total)} ${t('cur')}</b><span class="mute">${o.pay==='card'?t('card'):t('cash')}${o.by?' · '+esc(o.by):''}${o.status==='cancel'?' · '+t('cancelled'):''}${o.notified?' · '+t('sentMark'):''}</span></div><div class="acts">${a}</div></div>`}
-function renderQueue(){const g={prep:[],ready:[]};for(const o of S.orders){const st=o.status==='new'?'prep':o.status;if(g[st])g[st].push(o)}
+function renderQueue(){const g={new:[],prep:[],ready:[]};for(const o of S.orders)if(g[o.status])g[o.status].push(o);
 for(const k in g){g[k].sort((a,b)=>a.ts-b.ts);$('#q-'+k).innerHTML=g[k].length?g[k].map(card).join(''):`<div class="empty">${t('noOrders')}</div>`;$('#c-'+k).textContent=g[k].length}
 const done=S.orders.filter(o=>o.status==='done'||o.status==='cancel').sort((a,b)=>b.ts-a.ts);
 $('#q-done').innerHTML=done.map(card).join('')||`<p class="mute">${t('nothing')}</p>`;$('#c-done').textContent=done.length;
-$('#qcount').textContent=g.prep.length;
+$('#qcount').textContent=g.new.length+g.prep.length;
 tick();if(document.querySelector('#v-close.on'))renderClose()}
 async function setStatus(id,st){const o=S.orders.find(x=>x._id===id);if(!o)return;const p={status:st};const now=Date.now();
 if(st==='ready'&&!o.readyAt)p.readyAt=now;if(st==='done')p.doneAt=now;await w(()=>S.db.collection('orders').doc(id).update(p))}
