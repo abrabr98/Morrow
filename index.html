@@ -123,7 +123,7 @@ dialog::backdrop{background:#0009}
 .opts button.on{background:var(--bb);color:#fff;border-color:var(--bb)}
 .opts small{font-weight:500;opacity:.8}
 /* queue */
-.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 @media(max-width:900px){.board{grid-template-columns:minmax(0,1fr)}}
 .col h3{display:flex;justify-content:space-between;align-items:center;margin:0 0 10px;padding:8px 12px;border-radius:10px;background:var(--soft)}
 .col[data-s=new] h3{border-inline-start:5px solid var(--new)}.col[data-s=prep] h3{border-inline-start:5px solid var(--prep)}.col[data-s=ready] h3{border-inline-start:5px solid var(--ok)}
@@ -245,7 +245,7 @@ body.needlogin #login{display:grid}
       <h2 data-t="newo">طلب جديد</h2>
       <div id="lines"></div>
       <div class="sums" id="sums"></div>
-      <label for="phone" data-t="l_phone">جوال العميل (للإشعار والولاء)</label>
+      <label for="phone" data-t="l_phone">جوال العميل (للإشعار)</label>
       <input id="phone" inputmode="tel" autocomplete="off" placeholder="05xxxxxxxx">
       <div class="loyal" id="loyal"></div>
       <label for="cust" data-t="l_cust">اسم العميل</label>
@@ -273,7 +273,6 @@ body.needlogin #login{display:grid}
 <section class="view" id="v-queue">
   <div class="row" style="justify-content:space-between;margin-bottom:10px"><span class="mute" id="soundst" data-t="snd0">الصوت: اضغط أي مكان لتفعيل تنبيه الطلبات</span><button class="btn ghost sm" id="snd" type="button" data-t="sndt">تجربة الصوت</button></div>
   <div class="board">
-    <div class="col" data-s="new"><h3><span data-t="c_new">جديد</span> <span class="tag" id="c-new">0</span></h3><div id="q-new"></div></div>
     <div class="col" data-s="prep"><h3><span data-t="c_prep">قيد التحضير</span> <span class="tag" id="c-prep">0</span></h3><div id="q-prep"></div></div>
     <div class="col" data-s="ready"><h3><span data-t="c_ready">جاهز للاستلام</span> <span class="tag" id="c-ready">0</span></h3><div id="q-ready"></div></div>
   </div>
@@ -316,7 +315,7 @@ body.needlogin #login{display:grid}
     <div class="kpi"><span>عدد الطلبات</span><b id="k-count">0</b></div>
     <div class="kpi"><span>متوسط الطلب</span><b id="k-avg">0</b></div>
     <div class="kpi"><span>متوسط التحضير</span><b id="k-prep">–</b><span class="mute">دقيقة</span></div>
-    <div class="kpi"><span>الخصومات والمكافآت</span><b id="k-disc">0</b><span class="mute" id="k-rew"></span></div>
+    <div class="kpi"><span>الخصومات</span><b id="k-disc">0</b><span class="mute" id="k-rew"></span></div>
     <div class="kpi" id="k-vatbox"><span>ضريبة 5% ضمن المبيعات</span><b id="k-vat">0</b></div>
   </div>
   <p class="mute" id="r-costnote"></p>
@@ -338,11 +337,11 @@ body.needlogin #login{display:grid}
 
 <section class="view adm-only" id="v-customers">
   <div class="row" style="justify-content:space-between"><h2 style="margin:0">العملاء</h2><span class="mute" id="cu-count"></span></div>
-  <div class="chips" id="cufil" style="margin-top:10px"><button class="chip on" data-f="all">الكل</button><button class="chip" data-f="loyal">متكررين (3+ زيارات)</button><button class="chip" data-f="gone">غايبين من 30 يوم</button><button class="chip" data-f="reward">عندهم مكافأة</button></div>
+  <div class="chips" id="cufil" style="margin-top:10px"><button class="chip on" data-f="all">الكل</button><button class="chip" data-f="loyal">متكررين (3+ زيارات)</button><button class="chip" data-f="gone">غايبين من 30 يوم</button></div>
   <input id="cu-search" placeholder="بحث بالاسم أو الرقم" autocomplete="off" style="margin:8px 0">
   <label for="cu-msg">رسالة العرض (تنرسل لما تضغط واتساب)</label>
   <textarea id="cu-msg" rows="2">هلا {الاسم} 👋 وحشتنا في MORROW ☕ تعال هالأسبوع وخذ خصم 15% على مشروبك.</textarea>
-  <div class="scroll" style="margin-top:10px"><table class="stack"><thead><tr><th>العميل</th><th>الزيارات</th><th>الأختام</th><th>المصروف</th><th>آخر زيارة</th><th></th></tr></thead><tbody id="cu-body"></tbody></table></div>
+  <div class="scroll" style="margin-top:10px"><table class="stack"><thead><tr><th>العميل</th><th>الزيارات</th><th>المصروف</th><th>آخر زيارة</th><th></th></tr></thead><tbody id="cu-body"></tbody></table></div>
 </section>
 
 <section class="view adm-only" id="v-menu">
@@ -378,7 +377,6 @@ body.needlogin #login{display:grid}
     <label for="s-msgen">الرسالة بالإنجليزي (تنرسل تحت العربي)</label>
     <textarea id="s-msgen" rows="3" dir="ltr"></textarea>
     <p class="mute">تقدر تستخدم: {الاسم} {الرقم} {الكوفي} {المجموع}. وفي الإنجليزي: {name} {no} {cafe} {total}</p>
-    <label for="s-every">بطاقة الولاء: مشروب مجاني بعد كم مشروب؟</label><input id="s-every" type="number" min="3" max="30" inputmode="numeric">
     <label class="check"><input type="checkbox" id="s-vat"> أسعاري تشمل ضريبة 5% (أظهر الضريبة في التقارير)</label>
     <button class="btn p" id="ssave" style="margin-top:12px">حفظ الإعدادات</button>
   </form>
@@ -456,12 +454,12 @@ const diffDays=(a,b)=>Math.round((pd(b)-pd(a))/864e5);
 const hhmm=ts=>{const d=new Date(ts);return pad2(d.getHours())+':'+pad2(d.getMinutes())};
 const WD=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
 const DEF={name:'MORROW',phone:'',review:'',every:10,vat:true,msg:'هلا {الاسم} 🤎\nطلبك رقم {الرقم} جاهز وينتظرك عند الكاونتر ☕\nحضّرناه لك بكل حب في {الكوفي}… استمتع فيه، وعسى يومك يكون حلو مثل قهوتك ✨',msgEn:'Hi {name} 🤎 Your order #{no} is ready and waiting for you at the counter ☕ Made with love at {cafe}. Enjoy every sip, and have a beautiful day! ✨'};
-const TX={ar:{sys:'نظام الطلبات',toadmin:'دخول المدير',lock:'قفل',adminout:'خروج المدير',admin:'مدير',n_cashier:'الكاشير',n_queue:'الطلبات',n_close:'إغلاق اليوم',n_tv:'شاشة TV',n_rep:'التقارير والأرباح',n_cu:'العملاء',n_menu:'المنيو والتكلفة',n_set:'الإعدادات',back:'رجوع',newo:'طلب جديد',l_phone:'جوال العميل (للإشعار والولاء)',l_cust:'اسم العميل',opt:'اختياري',l_note:'ملاحظة',notep:'مثلاً: حار جداً، كوب كبير',l_disc:'خصم',none:'بدون',l_pay:'الدفع',cash:'كاش',card:'بطاقة',l_src:'المصدر',s_cash:'الكاشير',s_wa:'واتساب / QR',send:'إرسال للباريستا',clear:'تفريغ',imp:'لصق طلب وصل بالواتساب',impp:'الصق رسالة العميل هنا',read:'قراءة الطلب',view:'عرض الطلب',snd0:'الصوت: اضغط أي مكان لتفعيل تنبيه الطلبات',snd1:'الصوت شغال: بتسمع تنبيه مع كل طلب جديد',sndt:'تجربة الصوت',c_new:'جديد',c_prep:'قيد التحضير',c_ready:'جاهز للاستلام',done:'طلبات اليوم المسلّمة والملغية',cl_exp:'المفروض في الدرج (كاش)',cl_card:'مدفوع بالبطاقة',cl_n:'عدد الطلبات',cl_open:'رصيد بداية اليوم في الدرج',cl_count:'الكاش اللي عديته الحين',amt:'اكتب المبلغ',cl_save:'حفظ الإغلاق',addo:'أضف للطلب',cancel:'إلغاء',
-all:'الكل',so_on:'اضغط الصنف اللي خلص · تم',so_off:'تعليم صنف خلص',out:'خلص',outq:'خلصت الكمية',left:'باقي',mods:'+ تعديلات',emptyMenu:'المنيو فاضي. المدير يضيف الأصناف من "المنيو والتكلفة".',tapAdd:'اضغط على الأصناف لإضافتها.',subtotal:'المجموع قبل الخصم',free:'مشروب مجاني (ولاء)',discp:'خصم',total:'المجموع',cur:'د.إ',items:'صنف',cartEmpty:'السلة فاضية',newCust:'<b>عميل جديد</b> · بيتسجل في بطاقة الولاء',visit:'زيارة رقم',useRew:'عنده مشروب مجاني! استخدمه',usedRew:'✓ المشروب المجاني مستخدم · إلغاء',need:'باقي {n} مشروب للمجاني',sent:'انرسل للباريستا · طلب رقم',isOut:'هذا الصنف خلص',noOrders:'ما في طلبات',nothing:'لا شي للحين',now:'الحين',m:'د',wa:'واتساب',cashierTag:'كاشير',startP:'ابدأ التحضير',readyWa:'جاهز + إشعار واتساب',readyNo:'جاهز بدون إشعار',ready:'جاهز',deliver:'تم التسليم',resend:'إعادة الإشعار',sendN:'أرسل إشعار',restore:'استرجاع',cancelled:'ملغي',sentMark:'✓ انرسل',
+const TX={ar:{sys:'نظام الطلبات',toadmin:'دخول المدير',lock:'قفل',adminout:'خروج المدير',admin:'مدير',n_cashier:'الكاشير',n_queue:'الطلبات',n_close:'إغلاق اليوم',n_tv:'شاشة TV',n_rep:'التقارير والأرباح',n_cu:'العملاء',n_menu:'المنيو والتكلفة',n_set:'الإعدادات',back:'رجوع',newo:'طلب جديد',l_phone:'جوال العميل (للإشعار)',l_cust:'اسم العميل',opt:'اختياري',l_note:'ملاحظة',notep:'مثلاً: حار جداً، كوب كبير',l_disc:'خصم',none:'بدون',l_pay:'الدفع',cash:'كاش',card:'بطاقة',l_src:'المصدر',s_cash:'الكاشير',s_wa:'واتساب / QR',send:'إرسال للباريستا',clear:'تفريغ',imp:'لصق طلب وصل بالواتساب',impp:'الصق رسالة العميل هنا',read:'قراءة الطلب',view:'عرض الطلب',snd0:'الصوت: اضغط أي مكان لتفعيل تنبيه الطلبات',snd1:'الصوت شغال: بتسمع تنبيه مع كل طلب جديد',sndt:'تجربة الصوت',c_new:'جديد',c_prep:'قيد التحضير',c_ready:'جاهز للاستلام',done:'طلبات اليوم المسلّمة والملغية',cl_exp:'المفروض في الدرج (كاش)',cl_card:'مدفوع بالبطاقة',cl_n:'عدد الطلبات',cl_open:'رصيد بداية اليوم في الدرج',cl_count:'الكاش اللي عديته الحين',amt:'اكتب المبلغ',cl_save:'حفظ الإغلاق',addo:'أضف للطلب',cancel:'إلغاء',
+all:'الكل',so_on:'اضغط الصنف اللي خلص · تم',so_off:'تعليم صنف خلص',out:'خلص',outq:'خلصت الكمية',left:'باقي',mods:'+ تعديلات',emptyMenu:'المنيو فاضي. المدير يضيف الأصناف من "المنيو والتكلفة".',tapAdd:'اضغط على الأصناف لإضافتها.',subtotal:'المجموع قبل الخصم',free:'مشروب مجاني (ولاء)',discp:'خصم',total:'المجموع',cur:'د.إ',items:'صنف',cartEmpty:'السلة فاضية',newCust:'<b>عميل جديد</b>',visit:'زيارة رقم',useRew:'عنده مشروب مجاني! استخدمه',usedRew:'✓ المشروب المجاني مستخدم · إلغاء',need:'باقي {n} مشروب للمجاني',sent:'انرسل للباريستا · طلب رقم',isOut:'هذا الصنف خلص',noOrders:'ما في طلبات',nothing:'لا شي للحين',now:'الحين',m:'د',wa:'واتساب',cashierTag:'كاشير',startP:'ابدأ التحضير',readyWa:'جاهز + إشعار واتساب',readyNo:'جاهز بدون إشعار',ready:'جاهز',deliver:'تم التسليم',resend:'إعادة الإشعار',sendN:'أرسل إشعار',restore:'استرجاع',cancelled:'ملغي',sentMark:'✓ انرسل',
 impOk:'انقرا {n} صنف. راجع واضغط إرسال.',impNo:'ما قدرت أقرا أصناف. أضفها يدوي.',exact:'مضبوط ✓',over:'زيادة',short:'ناقص',lastClose:'آخر إغلاق محفوظ {t} بواسطة {b}: الفرق {d}',enterCash:'اكتب الكاش اللي عديته',closeSaved:'انحفظ الإغلاق',
 lk_login:['أدخل رمزك','كل موظف له رمز خاص'],lk_admin:['رمز المدير','للتقارير والأرباح والإعدادات'],lk_setup:['أنشئ رمز المدير','4 إلى 6 أرقام. لا تعطيه لأي موظف'],lk_setup2:['أكد رمز المدير','اكتبه مرة ثانية'],lk_wait:['MORROW','جاري الاتصال بالنظام…'],del:'مسح',go:'دخول',pin4:'الرمز 4 أرقام على الأقل',wrong:'الرمز غلط',wrongA:'رمز المدير غلط',mismatch:'الرمزين مب متطابقين، عيد',ownerFirst:'صاحب الكوفي لازم يفتح النظام أول مرة وينشئ رمز المدير',autoLock:'انقفل وضع المدير تلقائياً',lang:'English'},
-en:{sys:'Order system',toadmin:'Manager login',lock:'Lock',adminout:'Exit manager',admin:'Manager',n_cashier:'Cashier',n_queue:'Orders',n_close:'Close day',n_tv:'TV screen',n_rep:'Reports & profit',n_cu:'Customers',n_menu:'Menu & cost',n_set:'Settings',back:'Back',newo:'New order',l_phone:'Customer mobile (notification & loyalty)',l_cust:'Customer name',opt:'Optional',l_note:'Note',notep:'e.g. extra hot, large cup',l_disc:'Discount',none:'None',l_pay:'Payment',cash:'Cash',card:'Card',l_src:'Source',s_cash:'Cashier',s_wa:'WhatsApp / QR',send:'Send to barista',clear:'Clear',imp:'Paste a WhatsApp order',impp:'Paste the customer message here',read:'Read order',view:'View order',snd0:'Sound: tap anywhere to enable new-order alerts',snd1:'Sound on: you will hear an alert for every new order',sndt:'Test sound',c_new:'New',c_prep:'Preparing',c_ready:'Ready for pickup',done:'Delivered & cancelled today',cl_exp:'Expected cash in drawer',cl_card:'Paid by card',cl_n:'Orders',cl_open:'Opening cash in drawer',cl_count:'Cash counted now',amt:'Enter amount',cl_save:'Save closing',addo:'Add to order',cancel:'Cancel',
-all:'All',so_on:'Tap the sold-out item · Done',so_off:'Mark item sold out',out:'Sold out',outq:'Quantity finished',left:'Left',mods:'+ options',emptyMenu:'Menu is empty. The manager adds items from "Menu & cost".',tapAdd:'Tap items to add them.',subtotal:'Subtotal',free:'Free drink (loyalty)',discp:'Discount',total:'Total',cur:'AED',items:'items',cartEmpty:'Cart is empty',newCust:'<b>New customer</b> · joins the loyalty card',visit:'Visit #',useRew:'Has a free drink! Use it',usedRew:'✓ Free drink applied · undo',need:'{n} more drinks to a free one',sent:'Sent to barista · order #',isOut:'This item is sold out',noOrders:'No orders',nothing:'Nothing yet',now:'now',m:'min',wa:'WhatsApp',cashierTag:'Cashier',startP:'Start preparing',readyWa:'Ready + WhatsApp',readyNo:'Ready, no message',ready:'Ready',deliver:'Delivered',resend:'Resend message',sendN:'Send message',restore:'Restore',cancelled:'Cancelled',sentMark:'✓ sent',
+en:{sys:'Order system',toadmin:'Manager login',lock:'Lock',adminout:'Exit manager',admin:'Manager',n_cashier:'Cashier',n_queue:'Orders',n_close:'Close day',n_tv:'TV screen',n_rep:'Reports & profit',n_cu:'Customers',n_menu:'Menu & cost',n_set:'Settings',back:'Back',newo:'New order',l_phone:'Customer mobile (for notification)',l_cust:'Customer name',opt:'Optional',l_note:'Note',notep:'e.g. extra hot, large cup',l_disc:'Discount',none:'None',l_pay:'Payment',cash:'Cash',card:'Card',l_src:'Source',s_cash:'Cashier',s_wa:'WhatsApp / QR',send:'Send to barista',clear:'Clear',imp:'Paste a WhatsApp order',impp:'Paste the customer message here',read:'Read order',view:'View order',snd0:'Sound: tap anywhere to enable new-order alerts',snd1:'Sound on: you will hear an alert for every new order',sndt:'Test sound',c_new:'New',c_prep:'Preparing',c_ready:'Ready for pickup',done:'Delivered & cancelled today',cl_exp:'Expected cash in drawer',cl_card:'Paid by card',cl_n:'Orders',cl_open:'Opening cash in drawer',cl_count:'Cash counted now',amt:'Enter amount',cl_save:'Save closing',addo:'Add to order',cancel:'Cancel',
+all:'All',so_on:'Tap the sold-out item · Done',so_off:'Mark item sold out',out:'Sold out',outq:'Quantity finished',left:'Left',mods:'+ options',emptyMenu:'Menu is empty. The manager adds items from "Menu & cost".',tapAdd:'Tap items to add them.',subtotal:'Subtotal',free:'Free drink (loyalty)',discp:'Discount',total:'Total',cur:'AED',items:'items',cartEmpty:'Cart is empty',newCust:'<b>New customer</b>',visit:'Visit #',useRew:'Has a free drink! Use it',usedRew:'✓ Free drink applied · undo',need:'{n} more drinks to a free one',sent:'Sent to barista · order #',isOut:'This item is sold out',noOrders:'No orders',nothing:'Nothing yet',now:'now',m:'min',wa:'WhatsApp',cashierTag:'Cashier',startP:'Start preparing',readyWa:'Ready + WhatsApp',readyNo:'Ready, no message',ready:'Ready',deliver:'Delivered',resend:'Resend message',sendN:'Send message',restore:'Restore',cancelled:'Cancelled',sentMark:'✓ sent',
 impOk:'Read {n} items. Check and tap send.',impNo:'Could not read any items. Add them manually.',exact:'Balanced ✓',over:'Over by',short:'Short by',lastClose:'Last closing saved {t} by {b}: difference {d}',enterCash:'Enter the cash you counted',closeSaved:'Closing saved',
 lk_login:['Enter your PIN','Each staff member has their own PIN'],lk_admin:['Manager PIN','For reports, profit and settings'],lk_setup:['Create manager PIN','4 to 6 digits. Don’t share it with staff'],lk_setup2:['Confirm manager PIN','Type it again'],lk_wait:['MORROW','Connecting…'],del:'Clear',go:'Enter',pin4:'PIN must be at least 4 digits',wrong:'Wrong PIN',wrongA:'Wrong manager PIN',mismatch:'PINs don’t match, try again',ownerFirst:'The owner must open the system first and create the manager PIN',autoLock:'Manager mode locked automatically',lang:'عربي'}};
 let LANG=(()=>{try{return localStorage.getItem('morrow.lang')||'ar'}catch(e){return 'ar'}})();
@@ -577,7 +575,7 @@ function toggleMod(id,gid){const g=S.mods.groups.find(x=>x.id===gid);if(!g)retur
 if(g.one){for(const o of g.opts)MD.sel.delete(o.id);MD.sel.add(id)}else MD.sel.has(id)?MD.sel.delete(id):MD.sel.add(id);drawMods()}
 /* totals */
 function calc(){const ls=[...S.cart.values()];let sub=0,n=0,drinks=0;for(const l of ls){sub+=l.price*l.qty;n+=l.qty;if(l.drink)drinks+=l.qty}
-let reward=0;if(S.useReward){const d=ls.filter(l=>l.drink).sort((a,b)=>a.price-b.price)[0];if(d)reward=d.price;else S.useReward=false}
+let reward=0;
 const pct=+document.querySelector('input[name=disc]:checked').value||0;const disc=r2((sub-reward)*pct/100);
 return {sub:r2(sub),n,drinks,reward:r2(reward),pct,disc,total:r2(sub-reward-disc)}}
 function renderCart(){const ls=[...S.cart.values()];
@@ -592,10 +590,7 @@ if(p.length<11){renderCart();return}
 lookT=setTimeout(async()=>{try{const s=await S.db.doc('customers/'+p).get();if(normPhone($('#phone').value)!==p)return;S.loyal=s.exists?{...s.data()}:{phone:p,visits:0,stamps:0,spent:0,isNew:true};
 if(s.exists&&!$('#cust').value.trim()&&S.loyal.name)$('#cust').value=S.loyal.name;renderCart()}catch(e){}},350)}
 function renderLoyal(){const b=$('#loyal');const c=S.loyal;if(!c){b.classList.remove('on');return}
-const ev=+S.settings.every||10,need=ev-1;const st=c.stamps||0;const can=st>=need;
-b.classList.add('on');b.innerHTML=`${c.isNew?t('newCust'):`<b>${esc(c.name||'—')}</b> · ${t('visit')} ${(c.visits||0)+1}`}
-<div class="stamps">${Array.from({length:need},(_,i)=>`<i class="${i<st?'f':''}"></i>`).join('')}</div>
-${can?`<button type="button" class="btn reward sm" id="userew" style="width:100%">${S.useReward?t('usedRew'):t('useRew')}</button>`:`<span class="mute">${t('need',{n:need-st})}</span>`}`}
+b.classList.add('on');b.innerHTML=c.isNew?t('newCust'):`<b>${esc(c.name||'—')}</b> · ${t('visit')} ${(c.visits||0)+1}`}
 function nextNo(){let mx=0;for(const o of S.orders)if((o.no||0)>mx)mx=o.no;return mx+1}
 async function placeOrder(){const c=calc();if(!c.n)return;$('#place').disabled=true;
 const now=Date.now();const id=S.day.replace(/-/g,'')+'-'+now.toString(36);const phone=normPhone($('#phone').value);
@@ -603,13 +598,11 @@ const o={no:nextNo(),day:S.day,ts:now,hour:new Date(now).getHours(),wd:new Date(
 items:[...S.cart.values()].map(l=>({id:l.id,name:l.name,cat:l.cat,drink:l.drink,price:l.price,base:l.base,mods:l.mods,modNames:l.modNames,modEn:l.modEn,qty:l.qty})),
 sub:c.sub,disc:c.disc,pct:c.pct,reward:c.reward,total:c.total,drinks:c.drinks,
 name:$('#cust').value.trim().slice(0,60),phone,note:$('#note').value.trim().slice(0,200),
-pay:document.querySelector('input[name=pay]:checked').value,src:document.querySelector('input[name=src]:checked').value,status:'new',by:S.who,byId:S.whoId||'admin'};
+pay:document.querySelector('input[name=pay]:checked').value,src:document.querySelector('input[name=src]:checked').value,status:'prep',by:S.who,byId:S.whoId||'admin'};
 const ok=await w(()=>S.db.collection('orders').doc(id).set(o));
 if(!ok){$('#place').disabled=false;return}
 toast(t('sent')+' '+o.no);
-if(phone.length>=11){const ref=S.db.doc('customers/'+phone);try{const s=await ref.get();const p=s.exists?s.data():{};const need=(+S.settings.every||10)-1;
-const paid=c.drinks-(c.reward?1:0);
-await ref.set({phone,name:o.name||p.name||'',visits:(p.visits||0)+1,stamps:Math.max(0,(p.stamps||0)-(c.reward?need:0)+paid),spent:r2((p.spent||0)+c.total),rewards:(p.rewards||0)+(c.reward?1:0),first:p.first||now,last:now})}catch(e){}}
+if(phone.length>=11){const ref=S.db.doc('customers/'+phone);try{const s=await ref.get();const p=s.exists?s.data():{};await ref.set({phone,name:o.name||p.name||'',visits:(p.visits||0)+1,spent:r2((p.spent||0)+c.total),first:p.first||now,last:now})}catch(e){}}
 clearCart()}
 function clearCart(){S.cart.clear();S.loyal=null;S.useReward=false;['#cust','#phone','#note'].forEach(s=>$(s).value='');$('#d0').checked=true;$('#pay-cash').checked=true;$('#src-c').checked=true;renderCart()}
 /* WhatsApp import: "#MO:id~mod.mod*qty,..." or plain lines */
@@ -633,19 +626,18 @@ function card(o){const id=esc(o._id);
 const items=o.items.map(i=>{const mn=LANG==='en'&&i.modEn?.length?i.modEn:i.modNames;return `<li><b>${i.qty}×</b> ${esc(i.name)}${mn?.length?`<small>${esc(mn.join(' · '))}</small>`:''}</li>`}).join('');
 const who=[o.name?esc(o.name):'',o.phone?`<span dir="ltr">${esc(showPhone(o.phone))}</span>`:''].filter(Boolean).join(' · ');
 let a='';
-if(o.status==='new')a=`<button type="button" class="btn prep" data-st="prep" data-id="${id}">${t('startP')}</button><button type="button" class="btn ghost" data-st="cancel" data-id="${id}">${t('cancel')}</button>`;
-else if(o.status==='prep')a=o.phone?`<a class="btn ok" href="${esc(waLink(o))}" target="_blank" rel="noopener" data-st="ready" data-wa="1" data-id="${id}">${t('readyWa')}</a><button type="button" class="btn ghost" data-st="ready" data-id="${id}">${t('readyNo')}</button>`:`<button type="button" class="btn ok" data-st="ready" data-id="${id}">${t('ready')}</button>`;
+if(o.status==='new'||o.status==='prep')a=o.phone?`<a class="btn ok" href="${esc(waLink(o))}" target="_blank" rel="noopener" data-st="ready" data-wa="1" data-id="${id}">${t('readyWa')}</a><button type="button" class="btn ghost" data-st="ready" data-id="${id}">${t('readyNo')}</button><button type="button" class="btn ghost danger" data-st="cancel" data-id="${id}">${t('cancel')}</button>`:`<button type="button" class="btn ok" data-st="ready" data-id="${id}">${t('ready')}</button><button type="button" class="btn ghost danger" data-st="cancel" data-id="${id}">${t('cancel')}</button>`;
 else if(o.status==='ready')a=`<button type="button" class="btn p" data-st="done" data-id="${id}">${t('deliver')}</button>${o.phone?`<a class="btn ghost" href="${esc(waLink(o))}" target="_blank" rel="noopener" data-wa="1" data-id="${id}">${o.notified?t('resend'):t('sendN')}</a>`:''}`;
-else a=`<button type="button" class="btn ghost" data-st="${o.status==='cancel'?'new':'ready'}" data-id="${id}">${t('restore')}</button>`;
+else a=`<button type="button" class="btn ghost" data-st="${o.status==='cancel'?'prep':'ready'}" data-id="${id}">${t('restore')}</button>`;
 return `<div class="ord"><div class="hd"><span class="no">#${o.no}</span><span class="tag">${o.src==='whatsapp'?t('wa'):t('cashierTag')}</span><span class="mute">${hhmm(o.ts)} · <span data-age="${o.ts}"></span></span></div>
 ${who?`<div class="mute" style="margin-top:4px">${who}</div>`:''}<ul>${items}</ul>${o.note?`<div class="note">${esc(o.note)}</div>`:''}
 <div class="row" style="justify-content:space-between"><b>${fmt(o.total)} ${t('cur')}</b><span class="mute">${o.pay==='card'?t('card'):t('cash')}${o.by?' · '+esc(o.by):''}${o.status==='cancel'?' · '+t('cancelled'):''}${o.notified?' · '+t('sentMark'):''}</span></div><div class="acts">${a}</div></div>`}
-function renderQueue(){const g={new:[],prep:[],ready:[]};for(const o of S.orders)if(g[o.status])g[o.status].push(o);
+function renderQueue(){const g={prep:[],ready:[]};for(const o of S.orders){const st=o.status==='new'?'prep':o.status;if(g[st])g[st].push(o)}
 for(const k in g){g[k].sort((a,b)=>a.ts-b.ts);$('#q-'+k).innerHTML=g[k].length?g[k].map(card).join(''):`<div class="empty">${t('noOrders')}</div>`;$('#c-'+k).textContent=g[k].length}
 const done=S.orders.filter(o=>o.status==='done'||o.status==='cancel').sort((a,b)=>b.ts-a.ts);
 $('#q-done').innerHTML=done.map(card).join('')||`<p class="mute">${t('nothing')}</p>`;$('#c-done').textContent=done.length;
-$('#qcount').textContent=g.new.length+g.prep.length;
-$('#tv-prep').innerHTML=[...g.new,...g.prep].map(o=>`<span>${o.no}</span>`).join('');$('#tv-ready').innerHTML=g.ready.map(o=>`<span>${o.no}</span>`).join('');
+$('#qcount').textContent=g.prep.length;
+$('#tv-prep').innerHTML=g.prep.map(o=>`<span>${o.no}</span>`).join('');$('#tv-ready').innerHTML=g.ready.map(o=>`<span>${o.no}</span>`).join('');
 tick();if(document.querySelector('#v-close.on'))renderClose()}
 async function setStatus(id,st){const o=S.orders.find(x=>x._id===id);if(!o)return;const p={status:st};const now=Date.now();
 if(st==='ready'&&!o.readyAt)p.readyAt=now;if(st==='done')p.doneAt=now;await w(()=>S.db.collection('orders').doc(id).update(p))}
@@ -685,17 +677,17 @@ if(ok){toast('انحفظ');resetForm()}}
 /* ---------- customers ---------- */
 function renderCustomers(){const q=$('#cu-search').value.trim().toLowerCase();const now=Date.now();const need=(+S.settings.every||10)-1;
 let list=S.customers.filter(c=>!q||(c.name||'').toLowerCase().includes(q)||(c.phone||'').includes(q.replace(/\D/g,'')||'§'));
-if(S.cuFil==='loyal')list=list.filter(c=>c.visits>=3);if(S.cuFil==='gone')list=list.filter(c=>now-c.last>30*864e5);if(S.cuFil==='reward')list=list.filter(c=>(c.stamps||0)>=need);
+if(S.cuFil==='loyal')list=list.filter(c=>c.visits>=3);if(S.cuFil==='gone')list=list.filter(c=>now-c.last>30*864e5);
 list.sort((a,b)=>b.last-a.last);$('#cu-count').textContent=S.customers.length+' عميل';
 const tmpl=$('#cu-msg').value;
 $('#cu-body').innerHTML=list.length?list.slice(0,300).map(c=>{const msg=tmpl.replaceAll('{الاسم}',c.name||'');const ago=Math.floor((now-c.last)/864e5);
-return `<tr><td><b>${esc(c.name||'—')}</b><br><span class="mute" dir="ltr">${esc(showPhone(c.phone))}</span></td><td>${c.visits||0}</td><td>${c.stamps||0}/${need}${(c.stamps||0)>=need?' 🎁':''}</td><td>${fmt(c.spent)} د.إ</td><td>${ago===0?'اليوم':ago+' يوم'}</td><td><a class="btn ghost sm" target="_blank" rel="noopener" href="https://wa.me/${esc(c.phone)}?text=${encodeURIComponent(msg)}">واتساب</a></td></tr>`}).join(''):'<tr><td colspan="6"><div class="empty">ما في عملاء للحين. كل طلب فيه رقم جوال يضيف العميل هنا تلقائياً.</div></td></tr>'}
+return `<tr><td><b>${esc(c.name||'—')}</b><br><span class="mute" dir="ltr">${esc(showPhone(c.phone))}</span></td><td>${c.visits||0}</td><td>${fmt(c.spent)} د.إ</td><td>${ago===0?'اليوم':ago+' يوم'}</td><td><a class="btn ghost sm" target="_blank" rel="noopener" href="https://wa.me/${esc(c.phone)}?text=${encodeURIComponent(msg)}">واتساب</a></td></tr>`}).join(''):'<tr><td colspan="6"><div class="empty">ما في عملاء للحين. كل طلب فيه رقم جوال يضيف العميل هنا تلقائياً.</div></td></tr>'}
 
 /* ---------- settings ---------- */
 function fillSettings(force){const s=S.settings;$('#cname').textContent=s.name||'MORROW';$('#tvname').textContent=s.name||'MORROW';
-if(!force&&document.activeElement?.closest('#sform'))return;$('#s-name').value=s.name||'';$('#s-phone').value=s.phone?showPhone(s.phone):'';$('#s-review').value=s.review||'';$('#s-msg').value=s.msg||DEF.msg;$('#s-msgen').value=s.msgEn??DEF.msgEn;$('#s-every').value=s.every||10;$('#s-vat').checked=s.vat!==false}
+if(!force&&document.activeElement?.closest('#sform'))return;$('#s-name').value=s.name||'';$('#s-phone').value=s.phone?showPhone(s.phone):'';$('#s-review').value=s.review||'';$('#s-msg').value=s.msg||DEF.msg;$('#s-msgen').value=s.msgEn??DEF.msgEn;$('#s-vat').checked=s.vat!==false}
 async function saveSettings(e){e.preventDefault();const rv=$('#s-review').value.trim();if(rv&&!/^https:\/\//.test(rv)){toast('رابط التقييم لازم يبدأ بـ https://');return}
-const s={name:$('#s-name').value.trim().slice(0,40)||'MORROW',phone:normPhone($('#s-phone').value),review:rv.slice(0,300),msg:$('#s-msg').value.trim().slice(0,500)||DEF.msg,msgEn:$('#s-msgen').value.trim().slice(0,500),every:Math.min(30,Math.max(3,parseInt($('#s-every').value)||10)),vat:$('#s-vat').checked};
+const s={name:$('#s-name').value.trim().slice(0,40)||'MORROW',phone:normPhone($('#s-phone').value),review:rv.slice(0,300),msg:$('#s-msg').value.trim().slice(0,500)||DEF.msg,msgEn:$('#s-msgen').value.trim().slice(0,500),vat:$('#s-vat').checked};
 if(await w(()=>S.db.doc('config/settings').set(s)))toast('انحفظت الإعدادات')}
 function renderStaff(){const st=S.sec?.staff||[];$('#stafflist').innerHTML=st.length?st.map(s=>`<div class="row" style="justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)"><b>${esc(s.name)}</b><button type="button" class="btn ghost sm danger" data-sdel="${esc(s.id)}">حذف</button></div>`).join(''):'<p class="mute">ما في موظفين. أضف أول موظف برمز خاص فيه.</p>'}
 async function addStaff(){const name=$('#st-name').value.trim(),pin=$('#st-pin').value.trim();if(!name||!/^\d{4,6}$/.test(pin)){toast('اكتب الاسم ورمز من 4 إلى 6 أرقام');return}
@@ -747,7 +739,7 @@ $('#rtitle').textContent=a.count?`${S.rep.label}: ${fmt(a.sales)} د.إ من ${a
 const ps=S.prevSales;$('#rcomp').innerHTML=ps>0?(()=>{const ch=Math.round((a.sales-ps)/ps*100);return `مقارنة بالفترة اللي قبلها (${fmt(ps)} د.إ): <span class="${ch>=0?'up':'down'}">${ch>=0?'▲':'▼'} ${Math.abs(ch)}%</span>`})():'';
 const net=vat?a.sales/1.05:a.sales;const costedNet=vat?a.costed/1.05:a.costed;
 $('#k-sales').textContent=fmt(a.sales);$('#k-count').textContent=a.count;$('#k-avg').textContent=a.count?fmt(a.sales/a.count):'0';$('#k-prep').textContent=a.prepN?(a.prepSum/a.prepN).toFixed(1):'–';
-$('#k-disc').textContent=fmt(a.disc);$('#k-rew').textContent=a.rewards?`منها ${a.rewards} مشروب مجاني`:'';
+$('#k-disc').textContent=fmt(a.disc);$('#k-rew').textContent='';
 $('#k-vatbox').style.display=vat?'':'none';$('#k-vat').textContent=fmt(a.sales-net);
 if(a.costed>0){const profit=costedNet-a.cogs;$('#k-profit').textContent=fmt(profit);$('#k-margin').textContent=`هامش ${Math.round(profit/costedNet*100)}%`+(vat?' · بعد الضريبة':'')}else{$('#k-profit').textContent='–';$('#k-margin').textContent='أدخل التكاليف'}
 $('#r-costnote').textContent=(a.uncosted>0?`${fmt(a.uncosted)} د.إ من المبيعات لأصناف بدون تكلفة، فما دخلت في حساب الربح. أدخل تكلفتها من "المنيو والتكلفة". `:'')+(S.capped?'الفترة فيها أكثر من 1000 طلب، اختار فترة أقصر للدقة.':'');
@@ -793,7 +785,6 @@ else if(d.add)tapItem(d.add);
 else if(d.inc){const l=S.cart.get(d.inc);if(l)addLine(l.id,l.mods,1)}
 else if(d.dec){const l=S.cart.get(d.dec);if(l)addLine(l.id,l.mods,-1)}
 else if(d.mo)toggleMod(d.mo,d.g);
-else if(t.id==='userew'){S.useReward=!S.useReward;renderCart()}
 else if(d.st||d.wa){if(d.st)setStatus(d.id,d.st);if(d.wa&&S.db)S.db.collection('orders').doc(d.id).update({notified:true}).catch(()=>{})}
 else if(d.edit)editItem(d.edit);
 else if(d.avail){const m=S.menu.find(x=>x.id===d.avail);if(m)w(()=>S.db.collection('menu').doc(m.id).update({avail:m.avail===false}))}
@@ -821,7 +812,7 @@ $('#snd').onclick=()=>{unlockAudio();beep()};$('#tvexit').onclick=()=>{location.
 function err(e){if(e&&e.code==='revoked')banner('انقطع الاتصال بالنظام. افتح الصفحة من جديد.');else if(e&&e.code!=='unavailable')banner('ما قدرت أوصل للبيانات للحين.')}
 function subToday(){S.unsub.today&&S.unsub.today();S.firstToday=true;
 S.unsub.today=S.db.collection('orders').where('day','==',S.day).onSnapshot(snap=>{
-if(!S.firstToday&&snap.docChanges().some(c=>c.type==='added'&&!c.doc.metadata.hasPendingWrites&&c.doc.data().status==='new'))beep();
+if(!S.firstToday&&snap.docChanges().some(c=>c.type==='added'&&!c.doc.metadata.hasPendingWrites&&['new','prep'].includes(c.doc.data().status)))beep();
 if(!snap.metadata.fromCache)S.firstToday=false;
 S.orders=snap.docs.map(d=>({...d.data(),_id:d.id}));renderQueue();renderItems()},err)
 S.unsub.close&&S.unsub.close();closeDoc=null;S.unsub.close=S.db.doc('closings/'+S.day).onSnapshot(s=>{closeDoc=s.exists?s.data():null;if(closeDoc&&$('#cl-open').value==='0')$('#cl-open').value=closeDoc.open||0;renderClose()},err)}
