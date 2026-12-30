@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>منيو مورو</title>
+<meta name="claude:search" content="منيو كوفي MORROW للعملاء بالعربي والإنجليزي: تصفح القهوة والماتشا والمخبوزات بالأسعار، اختر نوع الحليب والسكر والإضافات ووقت الاستلام، وأرسل الطلب على واتساب الكوفي. صفحة طلب ذاتي عبر QR بتصميم أبيض وعنابي. Coffee shop QR menu with WhatsApp ordering.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Crimson+Pro:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#161213);--soft:light-dark(#f7f4f3,#221c1d);--line:light-dark(#e9e2e0,#3a3132);--ink:light-dark(#1d1718,#f3eeec);--mute:light-dark(#76696b,#b2a6a7);--brand:light-dark(#7d1d26,#e07a82)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip;padding-bottom:110px}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.hero{background:#7d1d26;color:#fff;text-align:center;padding:20px 16px 32px;position:relative}
+.lang{display:flex;justify-content:flex-end}
+.lang button{background:#ffffff22;color:#fff;border:1px solid #ffffff55;border-radius:20px;padding:6px 14px;min-height:38px;font-weight:600}
+.hero small{display:block;letter-spacing:.2em;font-size:13px;opacity:.85;margin-top:14px}
+.hero h1{font:700 clamp(46px,13vw,68px)/1 "Crimson Pro",Georgia,serif;letter-spacing:.08em;margin:6px 0 10px}
+.hero p{margin:0 auto;opacity:.92;max-width:34em}
+nav{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:10px 16px;z-index:3;scrollbar-width:none}
+nav a{flex:none;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:30px;padding:8px 14px;font-weight:600;font-size:14px}
+main{max-width:720px;margin:auto;padding:0 16px}
+h2{font:700 24px/1.2 "Crimson Pro",Georgia,serif;color:var(--brand);letter-spacing:.06em;text-transform:uppercase;border-bottom:2px solid var(--brand);padding:28px 0 6px;margin:0 0 4px;scroll-margin-top:64px}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.it b{display:block;font-weight:600}
+.it small{display:block;color:var(--mute);font-size:14px}
+.it .pr{color:var(--brand);font-weight:700;margin-top:2px;display:block}
+.ltr{direction:ltr;text-align:start;unicode-bidi:plaintext}
+.ctl{display:flex;align-items:center;gap:6px}
+.ctl button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);font-size:20px;font-weight:700}
+.ctl .add{background:#7d1d26;color:#fff;border-color:#7d1d26}
+.ctl span{min-width:20px;text-align:center;font-weight:700}
+.bar{position:fixed;bottom:0;inset-inline:0;background:#7d1d26;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));display:none;z-index:4}
+.bar.on{display:block}
+.bar button{width:100%;max-width:720px;margin:auto;display:flex;justify-content:space-between;background:#fff;color:#7d1d26;border:0;border-radius:14px;padding:14px 18px;font-weight:700;font-size:17px}
+dialog{border:0;border-radius:20px;padding:0;width:min(560px,94vw);max-height:90vh;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:#0008}
+.sh{padding:20px}
+.sh h3{margin:0 0 10px;font-size:20px}
+.sh h4{margin:14px 0 6px;font-size:15px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:9px 13px;min-height:44px;font-weight:600}
+.opts button.on{background:#7d1d26;color:#fff;border-color:#7d1d26}
+.ln{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.ln small{display:block;color:var(--mute)}
+label{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
+input,select{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:16px;background:var(--bg);min-height:44px}
+.go{display:flex;align-items:center;justify-content:center;gap:8px;background:#1f8a4c;color:#fff;text-decoration:none;border-radius:14px;padding:14px;font-weight:700;margin-top:16px;min-height:48px;border:0;width:100%}
+.p{background:#7d1d26;color:#fff;border:0;border-radius:14px;padding:14px;font-weight:700;width:100%;margin-top:16px;min-height:48px}
+.x{background:none;border:0;color:var(--mute);width:100%;padding:12px;min-height:44px}
+.tot{display:flex;justify-content:space-between;font-weight:700;font-size:19px;margin-top:10px}
+.loy{background:var(--soft);border-radius:12px;padding:10px 12px;font-size:14px;margin-top:12px}
+footer{text-align:center;color:var(--mute);font-size:14px;padding:32px 16px}
+</style>
+</head>
+<body>
+<header class="hero"><div class="lang"><button id="lang" type="button">English</button></div><small>COFFEE &amp; MORE</small><h1>MORROW</h1><p data-t="hero">اختر طلبك وأرسله لنا على الواتساب، ونبلغك أول ما يجهز</p></header>
+<nav id="nav"></nav>
+<main id="menu"></main>
+<footer data-t="foot">الأسعار بالدرهم الإماراتي · حسب التوفر · اسأل فريقنا عن الحساسية</footer>
+<div class="bar" id="bar"><button id="open" type="button"><span id="bn"></span><span id="bt"></span></button></div>
+<dialog id="opt"><div class="sh"><h3 id="o-name" class="ltr"></h3><div id="o-groups"></div><button class="p" id="o-add" type="button"></button><button class="x" id="o-x" type="button" data-t="cancel">إلغاء</button></div></dialog>
+<dialog id="dlg"><div class="sh">
+<h3 data-t="your">طلبك</h3><div id="lines"></div><div class="tot"><span data-t="total">المجموع</span><span id="tot"></span></div>
+<label for="nm" data-t="name">الاسم</label><input id="nm" autocomplete="name">
+<label for="ph" data-t="phone">رقم الجوال (لبطاقة الولاء)</label><input id="ph" inputmode="tel" autocomplete="tel" placeholder="05xxxxxxxx">
+<label for="tm" data-t="time">وقت الاستلام</label><select id="tm"></select>
+<label for="nt" data-t="note">ملاحظة (اختياري)</label><input id="nt">
+<div class="loy" data-t="loy">☕ كل 9 مشروبات، العاشر علينا. اكتب رقمك عشان تنحسب أختامك.</div>
+<a class="go" id="send" href="#" target="_blank" rel="noopener" data-t="send">أرسل الطلب على واتساب</a>
+<p style="font-size:13px;color:var(--mute);margin:8px 0 0" data-t="hint">يفتح واتساب برسالة جاهزة، اضغط إرسال هناك وبنرد عليك برقم طلبك.</p>
+<button class="x" id="close" type="button" data-t="back">رجوع للمنيو</button>
+</div></dialog>
+<script>
+{
+const MENU=[{"id": "espresso", "n": "Espresso", "c": "Hot Coffee", "p": 20, "d": "A rich, balanced single shot", "m": false}, {"id": "americano", "n": "Americano", "c": "Hot Coffee", "p": 23, "d": "Espresso with hot water", "m": true}, {"id": "cappuccino", "n": "Cappuccino", "c": "Hot Coffee", "p": 25, "d": "Espresso, milk and airy foam", "m": true}, {"id": "flat-white", "n": "Flat White", "c": "Hot Coffee", "p": 25, "d": "Double espresso with silky milk", "m": true}, {"id": "spanish-latte", "n": "Spanish Latte", "c": "Hot Coffee", "p": 30, "d": "Espresso with sweet milk", "m": true}, {"id": "piccolo", "n": "Piccolo", "c": "Hot Coffee", "p": 20, "d": "", "m": true}, {"id": "cortado", "n": "Cortado", "c": "Hot Coffee", "p": 24, "d": "", "m": true}, {"id": "spanish-cortado", "n": "Spanish Cortado", "c": "Hot Coffee", "p": 28, "d": "Espresso with condensed milk", "m": true}, {"id": "hot-chocolate", "n": "Hot Chocolate", "c": "Hot Coffee", "p": 35, "d": "Rich and creamy", "m": true}, {"id": "ethiopia-classic", "n": "Ethiopia Classic", "c": "V60 Filter", "p": 35, "d": "", "m": false}, {"id": "colombia-tobacco", "n": "Colombia Tobacco", "c": "V60 Filter", "p": 40, "d": "Caramel, smoky after taste", "m": false}, {"id": "banana-bubble-gum", "n": "Banana Bubble Gum", "c": "V60 Filter", "p": 42, "d": "Banana, peach, bubblegum, vanilla", "m": false}, {"id": "wild-berry", "n": "Wild Berry", "c": "V60 Filter", "p": 42, "d": "Mixed berries, sugar cane", "m": false}, {"id": "morrow-v60", "n": "Morrow V60", "c": "V60 Filter", "p": 41, "d": "Red grapes, berries, candy", "m": false}, {"id": "iced-americano", "n": "Iced Americano", "c": "Iced Coffee", "p": 23, "d": "Espresso, cold water and ice", "m": true}, {"id": "iced-latte", "n": "Iced Latte", "c": "Iced Coffee", "p": 25, "d": "Espresso, milk and ice", "m": true}, {"id": "iced-spanish-latte", "n": "Iced Spanish Latte", "c": "Iced Coffee", "p": 30, "d": "Espresso, sweet milk and ice", "m": true}, {"id": "dirty-espresso", "n": "Dirty Espresso", "c": "Iced Coffee", "p": 30, "d": "", "m": true}, {"id": "cold-brew", "n": "Cold Brew", "c": "Iced Coffee", "p": 40, "d": "Smooth, slow-steeped coffee", "m": true}, {"id": "matcha-latte", "n": "Matcha Latte", "c": "Matcha & Tea", "p": 35, "d": "Ceremonial-style matcha with milk", "m": true}, {"id": "salted-caramel-matcha", "n": "Salted Caramel Matcha", "c": "Matcha & Tea", "p": 40, "d": "", "m": true}, {"id": "strawberry-matcha", "n": "Strawberry Matcha", "c": "Matcha & Tea", "p": 40, "d": "", "m": true}, {"id": "iced-peach-tea", "n": "Iced Peach Tea", "c": "Matcha & Tea", "p": 30, "d": "Black tea with juicy peach over ice", "m": false}, {"id": "morrow-signature-hibiscus", "n": "Morrow Signature Hibiscus", "c": "Matcha & Tea", "p": 30, "d": "", "m": false}, {"id": "chocolate-shawarma", "n": "Chocolate Shawarma", "c": "Specials & Desserts", "p": 45, "d": "Signature chocolate treat", "m": false}, {"id": "chocolate-meringue", "n": "Chocolate Meringue", "c": "Specials & Desserts", "p": 30, "d": "4 pcs", "m": false}, {"id": "raspberry-cake", "n": "Raspberry Cake", "c": "Specials & Desserts", "p": 15, "d": "", "m": false}, {"id": "acai-smoothie", "n": "Açaí Smoothie", "c": "Specials & Desserts", "p": 40, "d": "", "m": false}, {"id": "cinnabon-cream-cheese-pecan", "n": "Cinnabon Cream Cheese Pecan", "c": "Bakery", "p": 24, "d": "Cinnamon roll, cream cheese frosting, pecans", "m": false}, {"id": "triple-chocolate-slice", "n": "Triple Chocolate Slice", "c": "Bakery", "p": 30, "d": "Chocolate cake, ganache, cocoa dust", "m": false}, {"id": "burrata-pesto-danish", "n": "Burrata Pesto Danish", "c": "Bakery", "p": 35, "d": "Burrata, pesto, cherry tomatoes & herbs", "m": false}, {"id": "cheese-croissant", "n": "Cheese Croissant", "c": "Bakery", "p": 25, "d": "Melted cheese, sesame seeds", "m": false}, {"id": "jalapeno-croissant", "n": "Jalapeño Croissant", "c": "Bakery", "p": 30, "d": "Melted cheese and jalapeño", "m": false}, {"id": "croissant-kiri-roll", "n": "Croissant Kiri Roll", "c": "Bakery", "p": 35, "d": "Filled with Kiri cream cheese", "m": false}, {"id": "muhalla-zayed-croissant", "n": "Muhalla Zayed Croissant", "c": "Bakery", "p": 30, "d": "Dusted with powdered sugar", "m": false}, {"id": "biscuit-pudding-slice", "n": "Biscuit Pudding Slice", "c": "Bakery", "p": 30, "d": "Biscuit pudding cake, cream, raspberry", "m": false}, {"id": "aseeda-bites", "n": "Aseeda Bites", "c": "Bakery", "p": 35, "d": "Emirati aseeda bites, 4 pcs", "m": false}, {"id": "normal-water", "n": "Normal Water", "c": "Water", "p": 5, "d": "", "m": false}, {"id": "sparkling-water", "n": "Sparkling Water", "c": "Water", "p": 10, "d": "", "m": false}];
+const MODS=[{"id": "milk", "name": "الحليب", "one": true, "def": "m-reg", "opts": [{"id": "m-reg", "n": "حليب عادي", "p": 0, "en": "Regular milk"}, {"id": "m-oat", "n": "شوفان", "p": 3, "en": "Oat"}, {"id": "m-alm", "n": "لوز", "p": 3, "en": "Almond"}, {"id": "m-lf", "n": "خالي اللاكتوز", "p": 2, "en": "Lactose-free"}], "en": "Milk"}, {"id": "sug", "name": "السكر", "one": true, "def": "s-2", "opts": [{"id": "s-0", "n": "بدون سكر", "p": 0, "en": "No sugar"}, {"id": "s-1", "n": "سكر خفيف", "p": 0, "en": "Light sugar"}, {"id": "s-2", "n": "سكر عادي", "p": 0, "en": "Regular sugar"}, {"id": "s-3", "n": "سكر زيادة", "p": 0, "en": "Extra sugar"}], "en": "Sugar"}, {"id": "ext", "name": "إضافات", "one": false, "opts": [{"id": "x-shot", "n": "شوت إضافي", "p": 4, "en": "Extra shot"}, {"id": "x-dec", "n": "ديكاف", "p": 0, "en": "Decaf"}, {"id": "x-car", "n": "سيروب كراميل", "p": 3, "en": "Caramel syrup"}, {"id": "x-van", "n": "سيروب فانيلا", "p": 3, "en": "Vanilla syrup"}], "en": "Extras"}];
+const PHONE='971555645084';
+const T={ar:{hero:'اختر طلبك وأرسله لنا على الواتساب، ونبلغك أول ما يجهز',foot:'الأسعار بالدرهم الإماراتي · حسب التوفر · اسأل فريقنا عن الحساسية',cancel:'إلغاء',your:'طلبك',total:'المجموع',name:'الاسم',phone:'رقم الجوال (لبطاقة الولاء)',time:'وقت الاستلام',note:'ملاحظة (اختياري)',loy:'☕ كل 9 مشروبات، العاشر علينا. اكتب رقمك عشان تنحسب أختامك.',send:'أرسل الطلب على واتساب',hint:'يفتح واتساب برسالة جاهزة، اضغط إرسال هناك وبنرد عليك برقم طلبك.',back:'رجوع للمنيو',items:'صنف · عرض الطلب',add:'أضف',asap:'أقرب وقت',in:'بعد',min:'دقيقة',cur:'د.إ',needName:'اكتب اسمك عشان ننادي عليك',opt:'(اختياري)',lang:'English'},
+en:{hero:'Pick your order, send it to us on WhatsApp, and we’ll let you know the moment it’s ready',foot:'All prices in AED · Subject to availability · Ask our team about allergens',cancel:'Cancel',your:'Your order',total:'Total',name:'Name',phone:'Mobile (for loyalty stamps)',time:'Pickup time',note:'Note (optional)',loy:'☕ Every 10th drink is on us. Add your number to collect stamps.',send:'Send order on WhatsApp',hint:'WhatsApp opens with your order ready. Tap send and we’ll reply with your order number.',back:'Back to menu',items:'items · view order',add:'Add',asap:'As soon as possible',in:'In',min:'min',cur:'AED',needName:'Add your name so we can call you',opt:'(optional)',lang:'عربي'}};
+let lang='ar';
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const opt=id=>{for(const g of MODS)for(const o of g.opts)if(o.id===id)return o;return null};
+const on=o=>lang==='ar'?o.n:o.en;
+const cart=new Map();
+const cats=[...new Set(MENU.map(m=>m.c))];
+const slug=c=>'c-'+c.toLowerCase().replace(/[^a-z0-9]+/g,'-');
+function qtyOf(id){let q=0;for(const l of cart.values())if(l.id===id)q+=l.q;return q}
+function renderMenu(){$('#nav').innerHTML=cats.map(c=>`<a href="#${slug(c)}">${esc(c)}</a>`).join('');
+$('#menu').innerHTML=cats.map(c=>`<h2 id="${slug(c)}">${esc(c)}</h2>`+MENU.filter(m=>m.c===c).map(m=>`<div class="it"><div><b class="ltr">${esc(m.n)}</b>${m.d?`<small class="ltr">${esc(m.d)}</small>`:''}<span class="pr">${m.p} ${T[lang].cur}</span></div><div class="ctl" id="k-${m.id}"></div></div>`).join('')).join('');MENU.forEach(m=>ctl(m.id))}
+function ctl(id){const q=qtyOf(id);const m=MENU.find(x=>x.id===id);const minus=q&&!m.m?`<button type="button" data-d="${id}" aria-label="−">−</button><span>${q}</span>`:q?`<span>${q}</span>`:'';$('#k-'+id).innerHTML=minus+`<button type="button" class="add" data-a="${id}" aria-label="+">+</button>`}
+function key(id,ms){return id+'~'+[...ms].sort().join('.')}
+function add(id,ms=[]){const k=key(id,ms);const m=MENU.find(x=>x.id===id);const ex=ms.map(opt).filter(Boolean).reduce((s,o)=>s+o.p,0);const l=cart.get(k);if(l)l.q++;else cart.set(k,{k,id,ms,q:1,p:m.p+ex});ctl(id);upd()}
+function sub(k,d){const l=cart.get(k);if(!l)return;l.q+=d;if(l.q<=0)cart.delete(k);ctl(l.id);upd()}
+const O={m:null,sel:new Set()};
+function openOpt(m){O.m=m;O.sel=new Set(MODS.filter(g=>g.one&&g.def).map(g=>g.def));$('#o-name').textContent=m.n;drawOpt();$('#opt').showModal()}
+function drawOpt(){let ex=0;$('#o-groups').innerHTML=MODS.map(g=>`<h4>${esc(lang==='ar'?g.name:g.en)} ${g.one?'':`<span style="color:var(--mute);font-weight:400">${T[lang].opt}</span>`}</h4><div class="opts">${g.opts.map(o=>{if(O.sel.has(o.id))ex+=o.p;return `<button type="button" class="${O.sel.has(o.id)?'on':''}" data-o="${o.id}" data-g="${g.id}">${esc(on(o))}${o.p?` +${o.p}`:''}</button>`}).join('')}</div>`).join('');
+$('#o-add').textContent=`${T[lang].add} · ${O.m.p+ex} ${T[lang].cur}`}
+function totals(){let n=0,t=0;for(const l of cart.values()){n+=l.q;t+=l.q*l.p}return {n,t}}
+function upd(){const {n,t}=totals();$('#bar').classList.toggle('on',n>0);$('#bn').textContent=n+' '+T[lang].items;$('#bt').textContent=t+' '+T[lang].cur;
+$('#lines').innerHTML=[...cart.values()].map(l=>{const m=MENU.find(x=>x.id===l.id);const mn=l.ms.map(opt).filter(Boolean).map(on).join('، ');return `<div class="ln"><span><span class="ltr" style="display:inline">${l.q}× ${esc(m.n)}</span>${mn?`<small>${esc(mn)}</small>`:''}</span><span class="ctl"><button type="button" data-k="${esc(l.k)}" data-dd="-1" aria-label="−">−</button><b>${l.q*l.p}</b></span></div>`}).join('');$('#tot').textContent=t+' '+T[lang].cur;link()}
+function times(){const s=$('#tm');const v=s.value;const out=[`<option value="">${T[lang].asap}</option>`];for(const m of [15,30,45,60])out.push(`<option value="${m}">${T[lang].in} ${m} ${T[lang].min}</option>`);s.innerHTML=out.join('');s.value=v}
+function link(){const {t}=totals();const ls=[...cart.values()];
+const lines=ls.map(l=>{const m=MENU.find(x=>x.id===l.id);const mn=l.ms.map(opt).filter(Boolean).map(on).join(', ');return `${l.q} x ${m.n}${mn?' ('+mn+')':''}`});
+let tm='أقرب وقت';if($('#tm').value){const d=new Date(Date.now()+$('#tm').value*60000);tm=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
+const E=lang==='en';if(E&&!$('#tm').value)tm='ASAP';
+let msg=E?`New order from the menu ☕\n\n${lines.join('\n')}\n\nTotal: ${t} AED\nName: ${$('#nm').value.trim()||'-'}\nPickup: ${tm}`:`طلب جديد من المنيو ☕\n\n${lines.join('\n')}\n\nالمجموع: ${t} د.إ\nالاسم: ${$('#nm').value.trim()||'-'}\nوقت الاستلام: ${tm}`;
+if($('#ph').value.trim())msg+=(E?'\nPhone: ':'\nالجوال: ')+$('#ph').value.trim();if($('#nt').value.trim())msg+=(E?'\nNote: ':'\nملاحظة: ')+$('#nt').value.trim();
+msg+=`\n\n#MO:${ls.map(l=>l.id+(l.ms.length?'~'+l.ms.join('.'):'')+'*'+l.q).join(',')}`;
+$('#send').href='https://wa.me/'+PHONE+'?text='+encodeURIComponent(msg)}
+function setLang(l){lang=l;document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T[l][e.dataset.t]);$('#lang').textContent=T[l].lang;times();renderMenu();upd()}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+if(d.a){const m=MENU.find(x=>x.id===d.a);m.m?openOpt(m):add(m.id)}
+else if(d.d){const k=[...cart.keys()].find(k=>k.startsWith(d.d+'~'));if(k)sub(k,-1)}
+else if(d.dd)sub(d.k,+d.dd);
+else if(d.o){const g=MODS.find(x=>x.id===d.g);if(g.one){g.opts.forEach(o=>O.sel.delete(o.id));O.sel.add(d.o)}else O.sel.has(d.o)?O.sel.delete(d.o):O.sel.add(d.o);drawOpt()}});
+$('#o-add').onclick=()=>{add(O.m.id,[...O.sel].filter(id=>{const g=MODS.find(g=>g.opts.some(o=>o.id===id));return !(g.one&&id===g.def&&opt(id).p===0)}));$('#opt').close()};
+$('#o-x').onclick=()=>$('#opt').close();
+$('#open').onclick=()=>{link();$('#dlg').showModal()};$('#close').onclick=()=>$('#dlg').close();
+['#nm','#ph','#nt'].forEach(s=>$(s).oninput=link);$('#tm').onchange=link;
+$('#lang').onclick=()=>setLang(lang==='ar'?'en':'ar');
+$('#send').addEventListener('click',e=>{link();if(!$('#nm').value.trim()){e.preventDefault();$('#nm').focus();$('#nm').placeholder=T[lang].needName}});
+setLang('ar');
+}
+</script>
+</body>
+</html>
